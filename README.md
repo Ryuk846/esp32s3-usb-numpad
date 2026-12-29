@@ -45,7 +45,7 @@ idf.py set-target esp32s3
 idf.py build flash
 ```
 
-Alternatively, the ESP-IDF extension for VS Code can be used.
+Alternatively, use the ESP-IDF extension for VS Code. Set the device target to `esp32s3` before building.
 
 ## LED GUI
 
