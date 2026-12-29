@@ -1,0 +1,11 @@
+# Target device
+CONFIG_IDF_TARGET="esp32s3"
+# Set CPU freq to 240 MHz (default 160 MHz)
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+# CONFIG_TINYUSB_HID_COUNT updated to 3, since there are three HID interfaces used for this numpad (boot, bitmap, settings interface)
+CONFIG_TINYUSB_HID_COUNT=3
+# Handle tud_suspend_cb and tud_resume_cb inside event_cb instead (to keep them in one place for clarity)
+CONFIG_TINYUSB_SUSPEND_CALLBACK=y
+CONFIG_TINYUSB_RESUME_CALLBACK=y
+# TinyUSB ESP32 port holds the remote wakeup signal for vTaskDelay(pdMS_TO_TICKS(1)), which is 0 ticks at 100Hz (under USB's 1 to 15ms)
+CONFIG_FREERTOS_HZ=1000
